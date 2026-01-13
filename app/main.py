@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from app.routers import users, items
+from app.routers import users, items, chat
 
 #Setup FastAPI
 app = FastAPI()
@@ -35,6 +35,7 @@ async def custom_http_exception_handler(request: Request, exception: HTTPExcepti
 #Import routers
 app.include_router(users.router)
 app.include_router(items.router)
+app.include_router(chat.router)
 
 #Main Endpoint
 @app.get(path="/")
